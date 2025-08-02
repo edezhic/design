@@ -1,0 +1,872 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ИИ-инструменты для визуального дизайна: Полное руководство</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <script>
+      tailwind.config = {
+          theme: {
+              extend: {
+                  fontFamily: {
+                      'serif': ['Playfair Display', 'serif'],
+                      'sans': ['Inter', 'sans-serif'],
+                  },
+                  colors: {
+                      'primary': '#1a1a2e',
+                      'secondary': '#16213e',
+                      'accent': '#e94560',
+                      'neutral': '#f8fafc',
+                      'base': '#ffffff',
+                      'muted': '#64748b',
+                  }
+              }
+          }
+      }
+  </script>
+  <style>
+      .toc-fixed {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 280px;
+          height: 100vh;
+          background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+          z-index: 1000;
+          overflow-y: auto;
+          padding: 2rem 1.5rem;
+          box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+      }
+      
+      .main-content {
+          margin-left: 280px;
+          min-height: 100vh;
+      }
+      
+      .hero-overlay {
+          background: linear-gradient(135deg, rgba(26,26,46,0.9) 0%, rgba(22,33,62,0.8) 50%, rgba(233,69,96,0.1) 100%);
+      }
+      
+      .bento-grid {
+          display: grid;
+          grid-template-columns: 2fr 1fr;
+          grid-template-rows: auto auto;
+          gap: 2rem;
+          height: 70vh;
+      }
+      
+      .bento-main {
+          grid-row: 1 / -1;
+          position: relative;
+          overflow: hidden;
+          border-radius: 1rem;
+      }
+      
+      .bento-side-top, .bento-side-bottom {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 2rem;
+          border-radius: 1rem;
+          background: rgba(255,255,255,0.95);
+          backdrop-filter: blur(10px);
+      }
+      
+      .section-card {
+          background: white;
+          border-radius: 1rem;
+          padding: 2rem;
+          margin-bottom: 2rem;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+          border: 1px solid rgba(226, 232, 240, 0.5);
+          transition: all 0.3s ease;
+      }
+      
+      .section-card:hover {
+          box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+          transform: translateY(-2px);
+      }
+      
+      .tool-card {
+          background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+          border-radius: 0.75rem;
+          padding: 1.5rem;
+          margin-bottom: 1rem;
+          border-left: 4px solid #e94560;
+          transition: all 0.3s ease;
+      }
+      
+      .tool-card:hover {
+          transform: translateX(4px);
+          box-shadow: 0 4px 15px rgba(233,69,96,0.15);
+      }
+      
+      .citation-link {
+          color: #e94560;
+          text-decoration: none;
+          font-weight: 500;
+          border-bottom: 1px dotted #e94560;
+          transition: all 0.2s ease;
+      }
+      
+      .citation-link:hover {
+          background: rgba(233,69,96,0.1);
+          padding: 0 4px;
+          border-radius: 4px;
+      }
+      
+      .toc-link {
+          color: #cbd5e1;
+          text-decoration: none;
+          display: block;
+          padding: 0.75rem 0;
+          border-bottom: 1px solid rgba(255,255,255,0.1);
+          transition: all 0.3s ease;
+          font-size: 0.9rem;
+      }
+      
+      .toc-link:hover, .toc-link.active {
+          color: #e94560;
+          padding-left: 1rem;
+      }
+      
+      .toc-link.sub {
+          padding-left: 1.5rem;
+          font-size: 0.8rem;
+          color: #94a3b8;
+      }
+      
+      .highlight-box {
+          background: linear-gradient(135deg, #fef3f2 0%, #fef7f7 100%);
+          border: 1px solid #fecaca;
+          border-radius: 0.75rem;
+          padding: 1.5rem;
+          margin: 1.5rem 0;
+      }
+      
+      .feature-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 1.5rem;
+          margin: 2rem 0;
+      }
+      
+      .feature-item {
+          background: #f8fafc;
+          padding: 1.5rem;
+          border-radius: 0.75rem;
+          border-left: 3px solid #e94560;
+      }
+      
+      @media (max-width: 1024px) {
+          .toc-fixed {
+              transform: translateX(-100%);
+              transition: transform 0.3s ease;
+          }
+          
+          .toc-fixed.open {
+              transform: translateX(0);
+          }
+          
+          .main-content {
+              margin-left: 0;
+          }
+          
+          .bento-grid {
+              grid-template-columns: 1fr;
+              height: auto;
+              gap: 1rem;
+          }
+          
+          .bento-main {
+              grid-row: auto;
+              height: 50vh;
+          }
+      }
+      
+      @media (max-width: 768px) {
+          .bento-main {
+              height: 40vh;
+          }
+          
+          .bento-side-top, .bento-side-bottom {
+              padding: 1rem;
+          }
+          
+          .hero-overlay h1 {
+              font-size: 2.5rem;
+          }
+          
+          .hero-overlay p {
+              font-size: 1rem;
+          }
+          
+          .section-card {
+              padding: 1.5rem;
+          }
+          
+          .tool-card {
+              padding: 1rem;
+          }
+      }
+      
+      @media (max-width: 480px) {
+          .hero-overlay h1 {
+              font-size: 2rem;
+          }
+          
+          .hero-overlay p {
+              font-size: 0.9rem;
+          }
+          
+          .bento-main {
+              height: 35vh;
+          }
+          
+          .section-card {
+              padding: 1rem;
+          }
+      }
+  </style>
+</head>
+
+<body class="bg-neutral font-sans">
+  <!-- Table of Contents -->
+  <nav class="toc-fixed">
+    <div class="text-white mb-6">
+      <h3 class="text-lg font-serif font-bold text-white mb-4">Содержание</h3>
+    </div>
+    <div class="space-y-1">
+      <a href="#hero" class="toc-link">Краткое резюме</a>
+      <a href="#image-generation" class="toc-link">Генерация изображений ИИ</a>
+      <a href="#high-quality-generators" class="toc-link sub">Высококачественные генераторы</a>
+      <a href="#quick-generators" class="toc-link sub">Быстрые генераторы</a>
+      <a href="#unique-styles" class="toc-link sub">Уникальные стили</a>
+      <a href="#photo-editing" class="toc-link">Редактирование фото ИИ</a>
+      <a href="#comprehensive-editors" class="toc-link sub">Комплексные редакторы</a>
+      <a href="#specialized-tools" class="toc-link sub">Специализированные инструменты</a>
+      <a href="#background-removal" class="toc-link sub">Удаление фона</a>
+      <a href="#graphic-design" class="toc-link">Графический дизайн</a>
+      <a href="#ui-ux" class="toc-link">UI/UX и веб-дизайн</a>
+      <a href="#notable-mentions" class="toc-link">Заметные упоминания</a>
+    </div>
+  </nav>
+
+  <!-- Mobile TOC Toggle -->
+  <button id="toc-toggle" class="fixed top-4 left-4 z-50 lg:hidden bg-primary text-white p-2 rounded-lg shadow-lg">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="relative">
+      <div class="bento-grid max-w-7xl mx-auto p-4 md:p-8">
+        <!-- Main Hero Image -->
+        <div class="bento-main">
+          <img src="https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/64a4aa9c44f4ed60f726e5e99b2af772e2affad8.jpg" alt="Минималистичная рабочая студия ИИ-арта" class="w-full h-full object-cover" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+          <div class="hero-overlay absolute inset-0 flex items-center justify-center">
+            <div class="text-center text-white max-w-4xl px-4 md:px-8">
+              <h1 class="font-serif text-4xl md:text-6xl font-bold mb-4 md:mb-6 leading-tight">
+                <em class="text-accent">Справочник</em>
+                <br/>
+                ИИ-инструментов для дизайнера
+              </h1>
+              <p class="text-base md:text-xl font-light opacity-90 max-w-2xl mx-auto">
+                Полное руководство по бесплатным ИИ-инструментам для визуального дизайна для начинающих авторов
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Cards -->
+        <div class="bento-side-top">
+          <div class="text-center">
+            <div class="text-3xl font-bold text-primary mb-2">150+</div>
+            <div class="text-sm text-muted">Бесплатных изображений в день</div>
+            <div class="text-xs text-muted mt-1">Leonardo AI</div>
+          </div>
+        </div>
+
+        <div class="bento-side-bottom">
+          <div class="text-center">
+            <div class="text-3xl font-bold text-accent mb-2">25</div>
+            <div class="text-sm text-muted">Бесплатных изображений в день</div>
+            <div class="text-xs text-muted mt-1">starryai</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive Summary -->
+    <section class="max-w-6xl mx-auto px-8 py-12">
+      <div class="section-card">
+        <h2 class="font-serif text-3xl font-bold text-primary mb-6">Краткое резюме</h2>
+        <div class="prose prose-lg max-w-none">
+          <p class="text-lg text-gray-700 leading-relaxed mb-6">
+            Для начинающего визуального дизайнера современный ландшафт бесплатных ИИ-инструментов предлагает беспрецедентную возможность обучаться и творить. Наш всеобъемлющий анализ раскрывает богатую экосистему доступных платформ, которые могут трансформировать творческие рабочие процессы в множестве дисциплин.
+          </p>
+
+          <div class="highlight-box">
+            <h3 class="font-semibold text-primary mb-3">Ключевые рекомендации</h3>
+            <ul class="space-y-2 text-gray-700">
+              <li><strong>Высококачественная генерация изображений:</strong> <a href="#leonardo" class="citation-link">Leonardo AI</a> и <a href="#playground" class="citation-link">Playground AI</a> предлагают самые щедрые бесплатные тарифы с коммерческими правами</li>
+              <li><strong>Быстрое создание:</strong> <a href="#microsoft" class="citation-link">Microsoft Designer</a> (DALL-E 3) и <a href="#deepai" class="citation-link">DeepAI</a> обеспечивают мгновенную генерацию без лишних сложностей</li>
+              <li><strong>Редактирование фото:</strong> <a href="#pixlr" class="citation-link">Pixlr</a> предоставляет комплексный браузерный опыт «как в Photoshop»</li>
+              <li><strong>Удаление фона:</strong> <a href="#removebg" class="citation-link">Remove.bg</a> остаётся основным выбором для мгновенного удаления фона</li>
+              <li><strong>Графический дизайн:</strong> интегрированные ИИ-инструменты <a href="#canva" class="citation-link">Canva</a> незаменимы для комплексной дизайнерской работы</li>
+              <li><strong>UI/UX дизайн:</strong> <a href="#gamma" class="citation-link">Gamma</a> обеспечивает быструю генерацию презентаций и макетов веб-сайтов</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Image Generation Section -->
+    <section id="image-generation" class="max-w-6xl mx-auto px-8 py-8">
+      <div class="section-card">
+        <h2 class="font-serif text-3xl font-bold text-primary mb-8">Генерация изображений ИИ: от текста к искусству</h2>
+
+        <p class="text-lg text-gray-700 mb-8">
+          Область генерации изображений ИИ переживает взрывной рост в последние годы, множество платформ предлагают возможность создавать потрясающие визуальные образы по простым текстовым описаниям. Эти инструменты служат мощной отправной точкой для любого дизайнерского проекта, обеспечивая вдохновение, концепт-арт или готовые ассеты.
+        </p>
+
+        <!-- High-Quality Generators -->
+        <div id="high-quality-generators" class="mb-12">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Высококачественные генераторы с щедрыми бесплатными тарифами</h3>
+
+          <div class="space-y-6">
+            <div id="leonardo" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">Leonardo AI</h4>
+                <div class="text-sm bg-accent text-white px-3 py-1 rounded-full">150 токенов/день</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Универсальная платформа, особенно популярная для создания высококачественных игровых ассетов и разнообразных художественных стилей.
+                <a href="https://www.godofprompt.ai/blog/how-to-use-leonardo-ai" class="citation-link" target="_blank">[68]</a>
+              </p>
+
+              <div class="feature-grid">
+                <div class="feature-item">
+                  <i class="fas fa-coins text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">150 бесплатных токенов в день</h5>
+                  <p class="text-xs text-gray-600">Щедрый дневной лимит для непрерывной творческой работы</p>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-images text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">4 варианта изображения</h5>
+                  <p class="text-xs text-gray-600">Несколько вариантов на каждый запрос для лучших результатов</p>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-copyright text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">Коммерческие права</h5>
+                  <p class="text-xs text-gray-600">Полные права на монетизацию созданных изображений</p>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-magic text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">Продвинутые функции</h5>
+                  <p class="text-xs text-gray-600">Увеличение разрешения, преобразование скетча в изображение</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="starryai" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">starryai</h4>
+                <div class="text-sm bg-accent text-white px-3 py-1 rounded-full">25 изображений/день</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Предлагает значительную творческую свободу с полным правом собственности и коммерческими правами на созданные изображения.
+                <a href="https://starryai.com/" class="citation-link" target="_blank">[65, 66]</a>
+              </p>
+            </div>
+
+            <div id="freepik" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">Freepik</h4>
+                <div class="text-sm bg-accent text-white px-3 py-1 rounded-full">40 изображений/день</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Крайне щедрый дневной лимит с высококачественным результатом и без водяных знаков на скачанных изображениях.
+                <a href="https://uxmag.com/articles/i-tested-7-free-ai-image-generators-this-ones-my-pick" class="citation-link" target="_blank">[92]</a>
+              </p>
+            </div>
+
+            <div id="playground" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">Playground AI</h4>
+                <div class="text-sm bg-accent text-white px-3 py-1 rounded-full">500 изображений/день</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Один из самых щедрых дневных лимитов с обширными возможностями настройки и справочной библиотекой.
+                <a href="https://101blockchains.com/best-free-ai-image-generator/" class="citation-link" target="_blank">[90]</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Generators -->
+        <div id="quick-generators" class="mb-12">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Быстрые и доступные генераторы</h3>
+
+          <div class="space-y-6">
+            <div id="deepai" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">DeepAI</h4>
+                <div class="text-sm bg-green-500 text-white px-3 py-1 rounded-full">Без регистрации</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Мгновенная генерация изображений без создания аккаунта, предлагающая полные коммерческие права на все творения.
+                <a href="https://deepai.org/machine-learning-model/text2img" class="citation-link" target="_blank">[67]</a>
+              </p>
+            </div>
+
+            <div id="craiyon" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">Craiyon</h4>
+                <div class="text-sm bg-green-500 text-white px-3 py-1 rounded-full">Неограниченно</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Неограниченная бесплатная генерация с негативными промптами и функциями упскейлинга, идеально для мозгового штурма.
+                <a href="https://breadnbeyond.medium.com/free-ai-image-generator-0a5e748ded89" class="citation-link" target="_blank">[93]</a>
+              </p>
+            </div>
+
+            <div id="microsoft" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">Microsoft Designer</h4>
+                <div class="text-sm bg-green-500 text-white px-3 py-1 rounded-full">DALL-E 3</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Интегрирован с DALL-E 3 для высокоточной генерации, полностью бесплатно без ограничений на количество изображений.
+                <a href="https://create.microsoft.com/en-us/features/ai-image-generator" class="citation-link" target="_blank">[55, 56, 57]</a>
+              </p>
+
+              <div class="feature-grid">
+                <div class="feature-item">
+                  <i class="fas fa-wand-magic-sparkles text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">Генеративное стирание</h5>
+                  <p class="text-xs text-gray-600">Бесшовное удаление нежелательных объектов</p>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-user-astronaut text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">Аватары ИИ</h5>
+                  <p class="text-xs text-gray-600">Создание пользовательских аватаров для видеоконтента</p>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-layer-group text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">Инструменты фона</h5>
+                  <p class="text-xs text-gray-600">Возможности удаления и размытия фона</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unique Styles -->
+        <div id="unique-styles" class="mb-8">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Генераторы с уникальными художественными стилями</h3>
+
+          <div class="space-y-6">
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Artbreeder</h4>
+              <p class="text-gray-600 mb-4">
+                Коллаборативное смешивание изображений с использованием генетических алгоритмов для создания экспериментального искусства.
+                <a href="https://101blockchains.com/best-free-ai-image-generator/" class="citation-link" target="_blank">[90]</a>
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">DreamStudio</h4>
+              <p class="text-gray-600 mb-4">
+                Продвинутые элементы управления с уникальными пресетами стиля, такими как Оригами и Полимерная глина, 25 бесплатных кредитов при регистрации.
+                <a href="https://www.cyberlink.com/blog/photo-editing-best-software/2226/best-ai-image-generator" class="citation-link" target="_blank">[85]</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Photo Editing Section -->
+    <section id="photo-editing" class="max-w-6xl mx-auto px-8 py-8">
+      <div class="section-card">
+        <h2 class="font-serif text-3xl font-bold text-primary mb-8">Редактирование и манипуляции с фото на ИИ</h2>
+
+        <p class="text-lg text-gray-700 mb-8">
+          ИИ революционизировал редактирование фото, позволяя осуществлять сложные манипуляции простым кликом. Эти инструменты предлагают комплексные наборы для редактирования и специализированные функции для улучшения фото, создания эффектов и оптимизации рабочих процессов.
+        </p>
+
+        <!-- Comprehensive Editors -->
+        <div id="comprehensive-editors" class="mb-12">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Комплексные онлайн-редакторы фото</h3>
+
+          <div class="space-y-6">
+            <div id="pixlr" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">Pixlr</h4>
+                <div class="text-sm bg-blue-500 text-white px-3 py-1 rounded-full">ИИ Photoshop</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Браузерный «ИИ Photoshop» с Pixlr X для быстрых правок и Pixlr E для продвинутых настроек.
+                <a href="https://pixlr.com/" class="citation-link" target="_blank">[86, 88]</a>
+              </p>
+
+              <div class="feature-grid">
+                <div class="feature-item">
+                  <i class="fas fa-fill-drip text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">Генеративная заливка ИИ</h5>
+                  <p class="text-xs text-gray-600">Сравнимо с продвинутыми инструментами Adobe</p>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-cut text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">Удаление фона</h5>
+                  <p class="text-xs text-gray-600">Высокоточно и эффективно</p>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-expand-arrows-alt text-accent mb-2"></i>
+                  <h5 class="font-semibold text-sm">ИИ расширение изображений</h5>
+                  <p class="text-xs text-gray-600">Бесшовное расширение границ изображения</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Fotor</h4>
+              <p class="text-gray-600 mb-4">
+                Улучшения одним кликом с инструментом AI Replace для замены объектов и функцией AI Expand.
+                <a href="https://magichour.ai/blog/best-free-ai-photo-editors" class="citation-link" target="_blank">[88]</a>
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Picsart</h4>
+              <p class="text-gray-600 mb-4">
+                Креативный набор с ориентацией на мобильные устройства с 20+ ИИ-инструментами, включая удаление объектов и фильтры художественных стилей.
+                <a href="https://magichour.ai/blog/best-free-ai-photo-editors" class="citation-link" target="_blank">[88]</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specialized Tools -->
+        <div id="specialized-tools" class="mb-12">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Специализированные ИИ-инструменты редактирования</h3>
+
+          <div class="space-y-6">
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Magic Hour</h4>
+              <p class="text-gray-600 mb-4">
+                Быстрые инструменты без регистрации для быстрого редактирования, включая упскейлинг, удаление фона и замену лица.
+                <a href="https://magichour.ai/blog/best-free-ai-photo-editors" class="citation-link" target="_blank">[88]</a>
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Lensa</h4>
+              <p class="text-gray-600 mb-4">
+                Улучшение портретов на ИИ с функцией Magic Avatar, бесплатный план позволяет сохранять одно фото в день.
+                <a href="https://zapier.com/blog/best-ai-photo-editor/" class="citation-link" target="_blank">[87]</a>
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">YouCam Enhance</h4>
+              <p class="text-gray-600 mb-4">
+                Улучшение качества фото одним кликом с шумоподавлением, повышением резкости и коррекцией цвета.
+                <a href="https://yce.perfectcorp.com/" class="citation-link" target="_blank">[40]</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Background Removal -->
+        <div id="background-removal" class="mb-8">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Манипуляции с фоном и объектами</h3>
+
+          <div class="space-y-6">
+            <div id="removebg" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">Remove.bg</h4>
+                <div class="text-sm bg-green-500 text-white px-3 py-1 rounded-full">Мгновенно</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Специализированный ИИ-инструмент для удаления фона, известный своей скоростью и точностью, регистрация не требуется.
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Удаление объектов ИИ</h4>
+              <p class="text-gray-600 mb-4">
+                Инструменты такие как Cleanup.pictures и Magic Eraser позволяют бесшовно удалять нежелательные элементы.
+                <a href="https://framerbite.com/blog/free-ai-tools-for-designers-in-2025" class="citation-link" target="_blank">[37, 47]</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Graphic Design Section -->
+    <section id="graphic-design" class="max-w-6xl mx-auto px-8 py-8">
+      <div class="section-card">
+        <h2 class="font-serif text-3xl font-bold text-primary mb-8">ИИ для графического дизайна и брендинга</h2>
+
+        <p class="text-lg text-gray-700 mb-8">
+          ИИ преобразует графический дизайн с инструментами для создания логотипов, брендинговых материалов, подбора шрифтов и преобразования в вектор, упрощая процесс дизайна для не-дизайнеров.
+        </p>
+
+        <!-- All-in-One Platforms -->
+        <div class="mb-12">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Комплексные дизайнерские платформы</h3>
+
+          <div class="space-y-6">
+            <div id="canva" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">Canva</h4>
+                <div class="text-sm bg-purple-500 text-white px-3 py-1 rounded-full">Magic Studio</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Интегрированные ИИ-инструменты, включая Magic Edit и Magic Eraser в рамках комплексной дизайнерской экосистемы.
+                <a href="https://magichour.ai/blog/best-free-ai-photo-editors" class="citation-link" target="_blank">[88]</a>
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Snappa</h4>
+              <p class="text-gray-600 mb-4">
+                Бесплатный доступ ко всем функциям с месячным лимитом в 3 дизайна для скачивания, без ограничений по функциям.
+                <a href="https://zapier.com/blog/canva-alternatives/" class="citation-link" target="_blank">[83]</a>
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Designs.ai</h4>
+              <p class="text-gray-600 mb-4">
+                Набор ИИ-инструментов для логотипов, видео, генерации голоса и ИИ-чат для проверки концепций.
+                <a href="https://designs.ai/" class="citation-link" target="_blank">[98]</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specialized Utilities -->
+        <div class="mb-8">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Специализированные утилиты для графического дизайна</h3>
+
+          <div class="space-y-6">
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Fontjoy</h4>
+              <p class="text-gray-600 mb-4">
+                Подбор шрифтов на ИИ с использованием глубокого обучения для поиска дополняющих шрифтов для дизайнерских проектов.
+                <a href="https://filestage.io/blog/ai-tools-for-graphic-design/" class="citation-link" target="_blank">[82]</a>
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Vectorizer.AI</h4>
+              <p class="text-gray-600 mb-4">
+                Автоматически конвертирует растровые изображения в масштабируемую векторную графику, сохраняя визуальные детали.
+                <a href="https://filestage.io/blog/ai-tools-for-graphic-design/" class="citation-link" target="_blank">[82]</a>
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Kittl</h4>
+              <p class="text-gray-600 mb-4">
+                Дизайн с помощью ИИ в типографском и винтажном стилях с преобразованием текста и библиотекой шаблонов.
+                <a href="https://filestage.io/blog/ai-tools-for-graphic-design/" class="citation-link" target="_blank">[82]</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UI/UX Section -->
+    <section id="ui-ux" class="max-w-6xl mx-auto px-8 py-8">
+      <div class="section-card">
+        <h2 class="font-serif text-3xl font-bold text-primary mb-8">ИИ для UI/UX и веб-дизайна</h2>
+
+        <p class="text-lg text-gray-700 mb-8">
+          ИИ делает значительные успехи в UI/UX дизайне с инструментами для генерации дизайнерских идей, создания вайрфреймов и построения полноценных веб-сайтов по текстовым запросам.
+        </p>
+
+        <!-- Design and Prototyping -->
+        <div class="mb-12">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Дизайн и прототипирование с помощью ИИ</h3>
+
+          <div class="space-y-6">
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">UX Pilot</h4>
+              <p class="text-gray-600 mb-4">
+                Платформа UX/UI дизайна на ИИ, предлагающая инструменты для исследований, дизайна и валидации с предсказательными тепловыми картами.
+                <a href="https://uxpilot.ai/" class="citation-link" target="_blank">[78]</a>
+              </p>
+            </div>
+
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Microsoft Designer для UI/UX</h4>
+              <p class="text-gray-600 mb-4">
+                Генерирует идеи для геройских блоков лендингов и комбинаций макетов для визуального вдохновения.
+                <a href="https://medium.com/@anastasia_prystinska/how-can-i-use-microsoft-designer-as-a-ux-ui-or-graphic-designer-dd22bd0882ae" class="citation-link" target="_blank">[80]</a>
+              </p>
+            </div>
+
+            <div id="gamma" class="tool-card">
+              <div class="flex items-start justify-between mb-4">
+                <h4 class="font-semibold text-lg text-primary">Gamma</h4>
+                <div class="text-sm bg-green-500 text-white px-3 py-1 rounded-full">Бесплатный план</div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Партнёр по дизайну на ИИ для создания презентаций, веб-сайтов и постов для соцсетей с единым брендингом.
+                <a href="https://gamma.app/" class="citation-link" target="_blank">[97]</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Website Builders -->
+        <div class="mb-8">
+          <h3 class="font-serif text-2xl font-semibold text-secondary mb-6">Создатели веб-сайтов на ИИ</h3>
+
+          <div class="space-y-6">
+            <div class="tool-card">
+              <h4 class="font-semibold text-lg text-primary mb-4">Dorik AI</h4>
+              <p class="text-gray-600 mb-4">
+                Генерирует полноценные веб-сайты по текстовым запросам с настройкой перетаскиванием и генерацией контента ИИ.
+                <a href="https://blog.lamatic.ai/guides/deepai-alternatives/" class="citation-link" target="_blank">[91]</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notable Mentions -->
+    <section id="notable-mentions" class="max-w-6xl mx-auto px-8 py-8">
+      <div class="section-card">
+        <h2 class="font-serif text-3xl font-bold text-primary mb-8">Заметные упоминания и альтернативы</h2>
+
+        <p class="text-lg text-gray-700 mb-8">
+          Несколько высококачественных сервисов работают только по платным моделям, но стоят упоминания из-за своей репутации в отрасли и премиум функций.
+        </p>
+
+        <div class="space-y-6">
+          <div class="tool-card">
+            <div class="flex items-start justify-between mb-4">
+              <h4 class="font-semibold text-lg text-primary">Midjourney</h4>
+                              <div class="text-sm bg-red-500 text-white px-3 py-1 rounded-full">Только платно</div>
+            </div>
+            <p class="text-gray-600 mb-4">
+              Высококачественная генерация изображений с ярким художественным стилем, бесплатные тарифы недоступны.
+              <a href="https://www.androidauthority.com/is-midjourney-free-plans-pricing-3324558/" class="citation-link" target="_blank">[74]</a>
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <h4 class="font-semibold text-lg text-primary mb-4">Adobe Firefly</h4>
+            <p class="text-gray-600 mb-4">
+              Профессиональные генеративные ИИ-инструменты, интегрированные в Adobe Creative Cloud с кредитной системой.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <h4 class="font-semibold text-lg text-primary mb-4">DALL-E 3</h4>
+            <p class="text-gray-600 mb-4">
+              Передовая модель, доступная через ChatGPT Plus или сторонние платформы такие как Microsoft Designer.
+              <a href="https://create.microsoft.com/en-us/features/ai-image-generator" class="citation-link" target="_blank">[81]</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12 mt-16">
+      <div class="max-w-6xl mx-auto px-8">
+        <div class="text-center">
+          <h3 class="font-serif text-2xl font-bold mb-4">Поддержка визуального творчества</h3>
+          <p class="text-gray-300 max-w-2xl mx-auto">
+            Это всеобъемлющее руководство предоставляет начинающим визуальным дизайнерам инструменты, необходимые для исследования, создания и инноваций с использованием ИИ-технологий. Ландшафт продолжает развиваться, предлагая беспрецедентные возможности для творческого самовыражения.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+      // Table of Contents functionality
+      const tocLinks = document.querySelectorAll('.toc-link');
+      const sections = document.querySelectorAll('section[id], div[id]');
+      
+      // Smooth scrolling for TOC links
+      tocLinks.forEach(link => {
+          link.addEventListener('click', (e) => {
+              e.preventDefault();
+              const targetId = link.getAttribute('href').substring(1);
+              const targetElement = document.getElementById(targetId);
+              if (targetElement) {
+                  targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+          });
+      });
+      
+      // Active section highlighting
+      function updateActiveSection() {
+          let current = '';
+          sections.forEach(section => {
+              const sectionTop = section.offsetTop - 100;
+              if (window.pageYOffset >= sectionTop) {
+                  current = section.getAttribute('id');
+              }
+          });
+          
+          tocLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === '#' + current) {
+                  link.classList.add('active');
+              }
+          });
+      }
+      
+      window.addEventListener('scroll', updateActiveSection);
+      updateActiveSection(); // Initial call
+      
+      // TOC toggle for mobile
+      const tocToggle = document.getElementById('toc-toggle');
+      const tocFixed = document.querySelector('.toc-fixed');
+      
+      tocToggle.addEventListener('click', () => {
+          tocFixed.classList.toggle('open');
+      });
+      
+      // Close TOC when clicking outside on mobile
+      document.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024 && !tocFixed.contains(e.target) && !tocToggle.contains(e.target)) {
+              tocFixed.classList.remove('open');
+          }
+      });
+      
+      // Auto-close TOC when clicking links on mobile
+      tocLinks.forEach(link => {
+          link.addEventListener('click', () => {
+              if (window.innerWidth <= 1024) {
+                  tocFixed.classList.remove('open');
+              }
+          });
+      });
+      
+      // Reset TOC state on window resize
+      window.addEventListener('resize', () => {
+          if (window.innerWidth > 1024) {
+              tocFixed.classList.remove('open');
+          }
+      });
+  </script>
+
+
+</body></html>
